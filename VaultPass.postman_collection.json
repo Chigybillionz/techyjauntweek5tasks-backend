@@ -1,0 +1,358 @@
+{
+	"info": {
+		"_postman_id": "c25be5d6-25ca-4879-b883-9c98437650eb",
+		"name": "VaultPass API Collection",
+		"description": "Comprehensive Postman Collection for the VaultPass Redesigned Secure Backend assignment. Contains all endpoints organized by privilege levels, preloaded with sample bodies and parameters.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Public Routes",
+			"item": [
+				{
+					"name": "GET Public Message",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/public/message",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"public",
+								"message"
+							]
+						},
+						"description": "An open route that returns a welcome message without demanding any authentication authorization keys."
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/api/public/message",
+									"host": [
+										"{{base_url}}"
+									],
+									"path": [
+										"api",
+										"public",
+										"message"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n    \"message\": \"This route is public\"\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "2. Auth Routes",
+			"item": [
+				{
+					"name": "POST User Registration (User)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fullName\": \"Jane Doe\",\n    \"email\": \"jane@example.com\",\n    \"password\": \"securePassword123\",\n    \"role\": \"user\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Registers a new standard user on VaultPass. Returns a JWT token and user info."
+					},
+					"response": []
+				},
+				{
+					"name": "POST User Registration (Moderator)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fullName\": \"Mark Moderator\",\n    \"email\": \"moderator@example.com\",\n    \"password\": \"modPass123!\",\n    \"role\": \"moderator\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Registers a new moderator to access moderator reports."
+					},
+					"response": []
+				},
+				{
+					"name": "POST User Registration (Admin)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"fullName\": \"Alice Admin\",\n    \"email\": \"admin@example.com\",\n    \"password\": \"adminSecure2026\",\n    \"role\": \"admin\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"description": "Registers a powerful system administrator to perform deletions and promotions."
+					},
+					"response": []
+				},
+				{
+					"name": "POST User Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"jane@example.com\",\n    \"password\": \"securePassword123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"description": "Authenticates user credentials. Returns JWT token and details. Accounts lock for 15 minutes if incorrect password entered 5 consecutive times in 10 minutes."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "3. User Routes",
+			"item": [
+				{
+					"name": "GET User Profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{current_jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/user/profile",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"user",
+								"profile"
+							]
+						},
+						"description": "Returns profile information for the authenticated user session. Requires Bearer Token."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "4. Moderator Routes",
+			"item": [
+				{
+					"name": "GET Moderator Security Reports",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{current_jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/moderator/reports",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"moderator",
+								"reports"
+							]
+						},
+						"description": "Allows moderators and admins to view the latest 50 security logs. Denies access to regular users."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "5. Admin Routes",
+			"item": [
+				{
+					"name": "POST Promote User to Moderator/Admin",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{current_jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"role\": \"moderator\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/admin/promote/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"admin",
+								"promote",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "user_id_here",
+									"description": "ID of the target user record to promote"
+								}
+							]
+						},
+						"description": "Enables an admin to promote a user to moderator or admin. Blocks promotion if the target user is already an admin. Non-admins cannot call this."
+					},
+					"response": []
+				},
+				{
+					"name": "DELETE Delete User Account",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{current_jwt}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/admin/user/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"admin",
+								"user",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "user_id_here",
+									"description": "ID of user to delete"
+								}
+							]
+						},
+						"description": "Allows an admin to delete a user account from MongoDB. Blocks admins from deleting themselves."
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5000",
+			"type": "string"
+		},
+		{
+			"key": "current_jwt",
+			"value": "paste_returned_jwt_here",
+			"type": "string"
+		}
+	]
+}

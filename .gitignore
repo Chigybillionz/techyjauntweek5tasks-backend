@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+
+# Secrets and Env Config
+.env
+
+# System Files
+.DS_Store
+Thumbs.db
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
