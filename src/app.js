@@ -14,10 +14,10 @@ const {
   VaultPassAPIError,
 } = require("./middleware/errorMiddleware");
 
-// Ensure dotenv parses variables into process.env before initializing database or server configs
+// I Ensure dotenv parses variables into process.env before initializing database or server configs
 dotenv.config();
 
-// Establish safe, pooled link to the MongoDB database
+// I Establish safe, pooled link to the MongoDB in my database
 establishSecureMongoDBConnection();
 
 const app = express();
@@ -26,11 +26,10 @@ const app = express();
 if (process.env.NODE_ENV === "development") {
   app.use(morgan("dev"));
 } else {
-  // Use a more structured, higher-detail format for production deployments
   app.use(morgan("combined"));
 }
 
-// Body parser to allow Express to read incoming JSON requests
+// allow Express to read incoming JSON requests
 app.use(express.json());
 
 // API root welcome status check
@@ -44,7 +43,7 @@ app.get("/", function respondWithRootApiWelcome(req, res) {
   });
 });
 
-// Register core backend route tiers
+// Register core backend route (these are my routes)
 app.use("/api/auth", authRoutes);
 app.use("/api/public", publicRoutes);
 app.use("/api/user", userRoutes);
@@ -52,7 +51,7 @@ app.use("/api/moderator", moderatorRoutes);
 app.use("/api/admin", adminRoutes);
 
 // Fallback catch-all for any URL path that wasn't explicitly registered above.
-// Express v5 + path-to-regexp can throw for some wildcard patterns; use an explicit regex instead.
+// i use an explicit regex instead.
 app.all(/.*/, function handleUnrecognizedRoute(req, res, next) {
   next(
     new VaultPassAPIError(
@@ -65,7 +64,7 @@ app.all(/.*/, function handleUnrecognizedRoute(req, res, next) {
 // Centralized error interception middleware (must be registered last so it catches all upstream errors)
 app.use(handleGlobalErrorsAndExposeNoDetailsInProduction);
 
-// Determine active port and boot up the server
+// Determine active port and boot up the server on my local machine
 const SERVER_PORT = process.env.PORT || 5000;
 
 app.listen(SERVER_PORT, function reportServerBootSuccess() {
@@ -79,4 +78,4 @@ app.listen(SERVER_PORT, function reportServerBootSuccess() {
   );
 });
 
-module.exports = app; // Exported for automated integration test runners
+module.exports = app;

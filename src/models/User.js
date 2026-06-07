@@ -33,7 +33,7 @@ const userSchema = new mongoose.Schema(
       },
       default: "user",
     },
-    // We track login failures to secure accounts from brute-force password guessing attempts
+    // I track login failures to secure accounts from brute-force password guessing attempts
     loginAttempts: {
       type: Number,
       required: true,
@@ -53,17 +53,17 @@ const userSchema = new mongoose.Schema(
   },
 );
 
-// We need to automatically encrypt passwords before we write the user record to the database
+// i need to automatically encrypt passwords before we write the user record to the database
 userSchema.pre("save", async function hashPasswordBeforeSavingUserRecord() {
   const user = this;
 
-  // Only encrypt the password if it's new or the user explicitly changed it
+  // Only encrypt the password if it's new or the user explicitly changed it if not
   if (!user.isModified("password")) {
     return;
   }
 
   try {
-    // 12 rounds is currently a sweet spot that deters hardware-accelerated attacks without slowing down our servers too much
+    // i used 12 rounds but the teacher used 10 shayy
     const saltRounds = 12;
     const secureSalt = await bcrypt.genSalt(saltRounds);
     user.password = await bcrypt.hash(user.password, secureSalt);
@@ -72,7 +72,7 @@ userSchema.pre("save", async function hashPasswordBeforeSavingUserRecord() {
   }
 });
 
-// A helper function to verify if an incoming password matches what we have on file
+// A helper function to verify if an incoming password matches what we have on the system
 userSchema.methods.checkIfPasswordMatchesHashedPassword = async function (
   enteredPassword,
 ) {
